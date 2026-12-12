@@ -12,6 +12,8 @@ import time
 import requests
 
 SERVER = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+if not SERVER.startswith(("http://", "https://")):
+    SERVER = "https://" + SERVER          # allow "my-app.up.railway.app" without https://
 
 machine = requests.post(f"{SERVER}/machines", json={
     "name": "Test fridge", "site": "Home", "machine_type": "fridge", "profile": "fridge_v1",
