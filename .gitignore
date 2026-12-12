@@ -224,3 +224,6 @@ __marimo__/
 
 # Local database
 stetho.db
+
+# Arduino secrets (Wi-Fi password, API keys)
+secrets.h
