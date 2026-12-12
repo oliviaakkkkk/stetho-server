@@ -5,7 +5,7 @@
 
 void setup() {
   Serial.begin(115200);
-  delay(1000);
+  delay(3000);  // give Serial Monitor time to connect
   Serial.println();
   Serial.println("Stetho puck: ESP32 is alive!");
 
@@ -19,7 +19,12 @@ void setup() {
 }
 
 void loop() {
-  Serial.println("\nScanning for Wi-Fi networks (2.4 GHz only)...");
+  // Repeated every scan, so you can't miss it
+  Serial.println("\n=== Stetho puck is alive ===");
+  Serial.print("Device ID (MAC address): ");
+  Serial.println(WiFi.macAddress());
+
+  Serial.println("Scanning for Wi-Fi networks (2.4 GHz only)...");
   int n = WiFi.scanNetworks();
   Serial.printf("Found %d networks:\n", n);
   for (int i = 0; i < n; i++) {
