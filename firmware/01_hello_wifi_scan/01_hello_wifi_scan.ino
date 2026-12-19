@@ -2,6 +2,7 @@
 // No wiring needed. Open Serial Monitor at 115200 baud.
 
 #include <WiFi.h>
+#include <esp_mac.h>
 
 void setup() {
   Serial.begin(115200);
@@ -15,14 +16,18 @@ void setup() {
 
   // This is the puck's device ID. Write it down: you'll register it on the server.
   Serial.print("Device ID (MAC address): ");
-  Serial.println(WiFi.macAddress());
+  uint8_t m[6];
+  esp_read_mac(m, ESP_MAC_WIFI_STA);
+  Serial.printf("%02X:%02X:%02X:%02X:%02X:%02X\n", m[0], m[1], m[2], m[3], m[4], m[5]);
 }
 
 void loop() {
   // Repeated every scan, so you can't miss it
   Serial.println("\n=== Stetho puck is alive ===");
   Serial.print("Device ID (MAC address): ");
-  Serial.println(WiFi.macAddress());
+  uint8_t m[6];
+  esp_read_mac(m, ESP_MAC_WIFI_STA);
+  Serial.printf("%02X:%02X:%02X:%02X:%02X:%02X\n", m[0], m[1], m[2], m[3], m[4], m[5]);
 
   Serial.println("Scanning for Wi-Fi networks (2.4 GHz only)...");
   int n = WiFi.scanNetworks();
